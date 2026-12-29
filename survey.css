@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf5e9;
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: forestgreen;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: width 0.3s ease;
+}
+
+.sidebar header {
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    line-height: 70px;
+    background: green;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sidebar ul a {
+    display: block;
+    min-height: 65px;
+    line-height: 65px;
+    font-size: 20px;
+    color: white;
+    padding-left: 40px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    white-space: nowrap;
+}
+
+.sidebar ul li:hover a {
+    background: blue;
+    padding-left: 32px;
+}
+
+.sidebar ul li.active a {
+    background: #066a2b;
+}
+
+.sidebar ul li a i {
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.sidebar-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 65px;
+        padding: 10px 5px;
+    }
+    .sidebar-toggle { display: block; }
+    .sidebar header { font-size: 0; line-height: 50px; }
+    .sidebar header i { font-size: 23px; }
+    .sidebar ul li a { font-size: 0; text-align: center; padding: 15px 0; }
+    .sidebar ul li a i { font-size: 21px; margin: 0; }
+    .sidebar.active { width: 230px; box-shadow: 3px 0 15px rgba(0,0,0,0.3); }
+    .sidebar.active header { font-size: 18px; }
+    .sidebar.active ul li a { font-size: 16px; text-align: left; padding-left: 20px; }
+    .sidebar.active ul li a i { margin-right: 12px; }
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1000;
+    }
+    body.menu-open .sidebar-overlay { display: block; }
+}
+
+/* KONTEN */
+.survey-page {
+    margin-left: 250px;
+    padding: 35px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .survey-page {
+        margin-left: 75px;
+        padding: 20px 15px;
+    }
+}
+
+.judul-survey {
+    background: linear-gradient(120deg, #079b3d, #75c94b);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 850px;
+}
+
+.survey-box,
+.hasil-survey {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    max-width: 850px;
+    box-shadow: 0 3px 10px #00000012;
+    margin-bottom: 20px;
+}
+
+.survey-box label {
+    display: block;
+    font-weight: bold;
+    color: #168344;
+    margin: 12px 0 6px;
+}
+
+.survey-box input[type="text"],
+.survey-box textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid #27a64c;
+    font-size: 14px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.pertanyaan-item {
+    background: #f7fcf5;
+    border: 1px solid #d7eed1;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.pertanyaan-item p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.skala {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.skala label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: normal;
+    color: #333;
+    cursor: pointer;
+}
+
+.skala input {
+    width: 20px;
+    height: 20px;
+    accent-color: #078b38;
+}
+
+.btn-utama {
+    background: #078b38;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+    width: 100%;
+}
+
+.btn-utama:hover {
+    background: #066a2b;
+}
+
+.btn-abu {
+    background: #95a5a6 !important;
+    margin-top: 12px;
+}
+
+.terima-kasih {
+    margin-top: 20px;
+    background: #eff9ed;
+    border: 1px solid #27a64c;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.terima-kasih h2 {
+    color: #168344;
+    margin-bottom: 8px;
+}
+
+.hasil-survey h2 {
+    color: #168344;
+    margin-bottom: 12px;
+}
+
+#rekapSurvey {
+    background: #f7fcf5;
+    border: 1px solid #d7eed1;
+    border-radius: 12px;
+    padding: 15px;
+    line-height: 1.7;
+    font-size: 14px;
+}

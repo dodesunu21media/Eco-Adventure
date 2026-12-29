@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf5e9;
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: forestgreen;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: width 0.3s ease;
+}
+
+.sidebar header {
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    line-height: 70px;
+    background: green;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sidebar ul a {
+    display: block;
+    min-height: 65px;
+    line-height: 65px;
+    font-size: 20px;
+    color: white;
+    padding-left: 40px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    white-space: nowrap;
+}
+
+.sidebar ul li:hover a {
+    background: blue;
+    padding-left: 32px;
+}
+
+.sidebar ul li.active a {
+    background: #066a2b;
+}
+
+.sidebar ul li a i {
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.sidebar-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 65px;
+        padding: 10px 5px;
+    }
+    .sidebar-toggle {
+        display: block;
+    }
+    .sidebar header {
+        font-size: 0;
+        line-height: 50px;
+    }
+    .sidebar header i {
+        font-size: 23px;
+    }
+    .sidebar ul li a {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 0;
+        line-height: normal;
+    }
+    .sidebar ul li a i {
+        font-size: 21px;
+        margin: 0;
+    }
+    .sidebar.active {
+        width: 230px;
+        box-shadow: 3px 0 15px rgba(0,0,0,0.3);
+    }
+    .sidebar.active header {
+        font-size: 18px;
+    }
+    .sidebar.active ul li a {
+        font-size: 16px;
+        text-align: left;
+        padding-left: 20px;
+        line-height: 65px;
+    }
+    .sidebar.active ul li a i {
+        margin-right: 12px;
+    }
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1000;
+    }
+    body.menu-open .sidebar-overlay {
+        display: block;
+    }
+}
+
+/* AREA */
+.buatgame-page {
+    margin-left: 250px;
+    padding: 35px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .buatgame-page {
+        margin-left: 75px;
+        padding: 20px 15px;
+    }
+}
+
+.judul-buat {
+    background: linear-gradient(120deg, #079b3d, #75c94b);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 850px;
+}
+
+.form-box {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    max-width: 850px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    color: #168344;
+    margin: 12px 0 6px;
+}
+
+.form-box input[type="text"],
+.form-box input[type="number"],
+.form-box select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid #27a64c;
+    font-size: 14px;
+    outline: none;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-weight: normal !important;
+    color: #333 !important;
+}
+
+.config-item,
+.soal-item {
+    background: #f7fcf5;
+    border: 1px solid #d7eed1;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.config-item h4,
+.soal-item h4 {
+    color: #168344;
+    margin-bottom: 10px;
+}
+
+.soal-item input,
+.config-item input,
+.soal-item select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #27a64c;
+    margin-bottom: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+.opsi-baris {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn-tambah {
+    margin-top: 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-buat {
+    margin-top: 20px;
+    width: 100%;
+    background: #078b38;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-buat:hover {
+    background: #066a2b;
+}
+
+.hasil-link {
+    margin-top: 20px;
+    background: #eff9ed;
+    border: 1px solid #27a64c;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.hasil-link textarea {
+    width: 100%;
+    height: 80px;
+    margin-top: 8px;
+    padding: 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: 1px solid #27a64c;
+    resize: none;
+}
+
+.hasil-link button {
+    margin-top: 10px;
+    background: #078b38;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hasil-link a {
+    display: inline-block;
+    margin-left: 10px;
+    color: #078b38;
+    font-weight: bold;
+}
+
+.hero-slider {
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.slide img {
+    pointer-events: none; /* biar gambar nggak menghalangi swipe */
+    -webkit-user-drag: none;
+}

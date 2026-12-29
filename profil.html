@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <title>Profil Pembuat - ECO ADVENTURE</title>
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+    <header><i class="bi bi-tree-fill"></i> ECO ADVENTURE</header>
+    <ul>
+        <li><a href="index.html"><i class="bi bi-house-door"></i>Beranda</a></li>
+        <li><a href="materi.html"><i class="bi bi-book"></i>Materi</a></li>
+        <li><a href="games.html"><i class="bi bi-controller"></i>Games</a></li>
+        <li><a href="quiz.html"><i class="bi bi-patch-question"></i>Quiz</a></li>
+        <li class="active"><a href="profil.html"><i class="bi bi-person-circle"></i>Profil Pembuat</a></li>
+        <li><a href="diskusi.html"><i class="bi bi-chat-dots"></i>Ruang Berdiskusi</a></li>
+        <li><a href="buatgame.html"><i class="bi bi-joystick"></i>Buat Game</a></li>
+        <li><a href="survey.html"><i class="bi bi-star"></i>Survey Kepuasan</a></li>
+    </ul>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="profil-page">
+
+    <header class="judul-profil">
+        <h1>👤 Profil Pembuat</h1>
+        <p>Yuk kenalan sama pembuat ECO ADVENTURE</p>
+    </header>
+
+    <section class="profil-card">
+
+        <div class="foto-profil">
+            
+            <img src="aditya.jpeg" alt="Foto Pembuat" onerror="this.style.display='none'">
+        </div>
+
+        <div class="info-profil">
+            <h2>Dewa Aditya Sunu</h2>
+            <p class="peran">Mahasiswa</p>
+
+            <p class="deskripsi">
+                Halo! Saya pembuat media pembelajaran interaktif <strong>ECO ADVENTURE</strong>.
+                Proyek ini dibuat untuk membantu siswa SD mengenal siklus hidup makhluk hidup
+                dengan cara yang menyenangkan, interaktif, dan ramah anak.
+            </p>
+
+            <div class="detail-info">
+                <div><i class="bi bi-mortarboard"></i> Program Studi: Pendidikan Guru Sekolah Dasar</div>
+                <div><i class="bi bi-building"></i> Instansi: Universitas Hindu I Gusti Bagus Sugriwa Denpasar</div>
+                <div><i class="bi bi-geo-alt"></i> Lokasi: Bali, Indonesia</div>
+            </div>
+
+            <div class="keahlian">
+                <h3>Keahlian</h3>
+                <span>Pemograman</span>
+                <span>Membuat Media Pembelajaran Digital</span>
+                <span>Cyber Security</span>
+            </div>
+
+            <div class="sosmed">
+                <a href="#" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+                <a href="#" target="_blank"><i class="bi bi-tiktok"></i> TikTok</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="tentang-proyek">
+        <h2>🌿 Tentang ECO ADVENTURE</h2>
+        <p>
+            ECO ADVENTURE adalah media pembelajaran interaktif berbasis web untuk siswa Sekolah Dasar.
+            Materi yang disajikan meliputi siklus hidup makhluk hidup, metamorfosis, pertumbuhan tumbuhan,
+            serta cara menjaga kelestarian alam.
+        </p>
+        <p>
+            Media ini dilengkapi dengan materi bergambar, kuis interaktif, dan game edukasi
+            agar siswa dapat belajar sambil bermain.
+        </p>
+    </section>
+
+</main>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    if (sidebar && sidebarToggle && sidebarOverlay) {
+        sidebarToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("active");
+            document.body.classList.toggle("menu-open");
+        });
+
+        sidebarOverlay.addEventListener("click", function () {
+            sidebar.classList.remove("active");
+            document.body.classList.remove("menu-open");
+        });
+    }
+</script>
+<script src="suara.js"></script>
+<script src="musik.js"></script>
+</body>
+</html>

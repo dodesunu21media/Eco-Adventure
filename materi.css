@@ -1,0 +1,220 @@
+*{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+}
+.sidebar{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: forestgreen;
+    overflow: hidden;
+}
+.sidebar header{
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    line-height: 70px;
+    background: green;
+    user-select: none;
+}
+.sidebar ul a{
+    display: block;
+    height: 100%;
+    width: 100;
+    line-height: 65px;
+    font-size: 20px;
+    color: white;
+    padding-left: 40px;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.sidebar ul li:hover a{
+    color: white;
+    background: blue;
+    padding-left: 32px;
+}
+.sidebar ul li a i{
+    margin-right: 12px;
+    font-size: 20px;
+}
+/* RESPONSIVE PADA SIDEBAR */
+.sidebar{
+    transition: width 0.3s ease;
+}
+/* TOMBOL PADA BAGIAN MENU */
+.sidebar-toggle{
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 10px;
+}
+/* Tampilan fleksibel untuk android */
+@media (max-width: 768px) {
+    .sidebar{
+        width: 65px;
+        padding: 10px 5px;
+        z-index: 1001;
+    }
+    .sidebar-toggle{
+        display: block;
+    }
+    .sidebar header{
+        font-size: 0;
+        line-height: 50px;
+    }
+    .sidebar header i{
+        font-size: 23px;
+    }
+    .sidebar ul li a{
+        font-size: 0;
+        text-align: center;
+        padding: 15px 0;
+    }
+    .sidebar ul li a i{
+        font-size: 21px;
+        margin: 0;
+    }
+    /* sidebar ketika dibuka */
+    .sidebar.active{
+        width: 230px;
+        box-shadow: 3px 0 15px rgba(0,0,0,0.3);
+    }
+    .sidebar.active header{
+        font-size: 18px;
+    }
+    .sidebar.active ul li a{
+        font-size: 16px;
+        text-align: left;
+        padding-left: 20px;
+    }
+    .sidebar.active ul li a i{
+        margin-right: 12px;
+    }
+    /* Overlay */
+    .sidebar-overlay{
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1000;
+    }
+
+    body.menu-open .sidebar-overlay{
+        display: block;
+    }
+}
+
+.content {
+    margin-left: 250px;
+    padding: 25px;
+    min-height: 100vh;
+    background: #eaf7e8;
+}
+
+.materi-header {
+    background: linear-gradient(135deg, #168b35, #72c94b);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.materi-header h1 {
+    margin-bottom: 10px;
+}
+
+.tujuan, .materi-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.tujuan h2, .materi-list h2 {
+    color: #218b3b;
+}
+
+.tujuan li {
+    margin: 8px 0;
+}
+
+.materi-card {
+    border-left: 5px solid #38a84b;
+}
+
+.materi-card h3 {
+    color: #218b3b;
+}
+
+.materi-card p {
+    line-height: 1.7;
+}
+
+/* Tampilan Android */
+@media (max-width: 768px) {
+    .content {
+        margin-left: 70px;
+        padding: 12px;
+    }
+
+    .materi-header {
+        padding: 20px 12px;
+    }
+
+    .materi-header h1 {
+        font-size: 21px;
+    }
+}
+
+.materi-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid #38a84b;
+    border-radius: 12px;
+}
+
+.btn-materi {
+    background: #229b45;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-materi:hover {
+    background: #146b30;
+}
+
+@media (max-width: 600px) {
+    .materi-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.hero-slider {
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.slide img {
+    pointer-events: none; /* biar gambar nggak menghalangi swipe */
+    -webkit-user-drag: none;
+}

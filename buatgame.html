@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <title>Buat Game - ECO ADVENTURE</title>
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="buatgame.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+    <header><i class="bi bi-tree-fill"></i> ECO ADVENTURE</header>
+    <ul>
+        <li><a href="index.html"><i class="bi bi-house-door"></i>Beranda</a></li>
+        <li><a href="materi.html"><i class="bi bi-book"></i>Materi</a></li>
+        <li><a href="games.html"><i class="bi bi-controller"></i>Games</a></li>
+        <li><a href="quiz.html"><i class="bi bi-patch-question"></i>Quiz</a></li>
+        <li><a href="profil.html"><i class="bi bi-person-circle"></i>Profil Pembuat</a></li>
+        <li><a href="diskusi.html"><i class="bi bi-chat-dots"></i>Ruang Berdiskusi</a></li>
+        <li class="active"><a href="buatgame.html"><i class="bi bi-joystick"></i>Buat Game</a></li>
+        <li><a href="survey.html"><i class="bi bi-star"></i>Survey Kepuasan</a></li>
+    </ul>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="buatgame-page">
+    <header class="judul-buat">
+        <h1>🛠️ Buat Game</h1>
+        <p>Buat Quiz Solo atau Multiplayer Adu Cepat, lalu bagikan link ke teman!</p>
+    </header>
+
+    <section class="form-box">
+        <label>Nama Pembuat</label>
+        <input type="text" id="namaPembuat" placeholder="Nama siswa/guru" maxlength="30">
+
+        <label>Judul Game</label>
+        <input type="text" id="judulGame" placeholder="Contoh: Kuis Siklus Air" maxlength="50">
+
+        <label>Deskripsi Singkat</label>
+        <input type="text" id="deskripsiGame" placeholder="Contoh: Uji pemahamanmu tentang siklus air" maxlength="100">
+
+        <label>Jenis Game</label>
+        <select id="jenisGame">
+            <option value="quizsolo">Quiz Solo</option>
+            <option value="multiplayer">Multiplayer Adu Cepat (1-4 Pemain)</option>
+        </select>
+
+        <label class="checkbox-label">
+            <input type="checkbox" id="pakaiLeaderboard" checked>
+            Aktifkan Leaderboard
+        </label>
+
+        <div id="areaForm"></div>
+
+        <button id="buatBtn" class="btn-buat">
+            <i class="bi bi-magic"></i> Buat & Bagikan Game
+        </button>
+
+        <div id="hasilLink" class="hasil-link" style="display:none;">
+            <p>Link game siap dibagikan:</p>
+            <textarea id="linkGame" readonly></textarea>
+            <button id="copyBtn">Salin Link</button>
+            <a id="cobaLink" href="#" target="_blank">Coba Mainkan →</a>
+        </div>
+    </section>
+</main>
+
+<script src="buatgame.js"></script>
+<script src="suara.js"></script>
+<script src="musik.js"></script>
+</body>
+</html>
