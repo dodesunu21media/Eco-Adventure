@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.loading-screen {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #079b3d, #75c94b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-logo {
+    font-size: 90px;
+    margin-bottom: 20px;
+    animation: denyut 1.5s ease-in-out infinite;
+    text-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes denyut {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.loading-screen h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.loading-screen p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 35px;
+}
+
+.progress-wrapper {
+    width: 260px;
+    height: 12px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    border-radius: 20px;
+    transition: width 0.2s linear;
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+#persen {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* TOMBOL PLAY / MASUK */
+.play-btn {
+    margin-top: 25px;
+    background: white;
+    color: #078b38;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    animation: muncul 0.6s ease, denyutTombol 2s infinite;
+    transition: transform 0.2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.08);
+}
+
+@keyframes muncul {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes denyutTombol {
+    0%, 100% { box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 5px 30px rgba(255,255,255,0.8); }
+}
+
+@media (max-width: 600px) {
+    .loading-logo { font-size: 70px; }
+    .loading-screen h1 { font-size: 26px; }
+    .loading-screen p { font-size: 13px; }
+    .progress-wrapper { width: 210px; }
+    .play-btn { font-size: 14px; padding: 12px 24px; }
+}
